@@ -1,0 +1,138 @@
+{
+  "faqs": [
+    {
+      "questions": [
+        "what services do you provide",
+        "what services do you offer",
+        "what kind of services do you have",
+        "what can you do",
+        "what are your services",
+        "tell me about your services",
+        "what do you provide",
+        "what work do you do",
+        "what are your offerings",
+        "what can you help with"
+      ],
+      "answer": "We provide comprehensive steel construction services including structural steel fabrication, steel supply, project management, site erection, and design engineering."
+    },
+    {
+      "questions": [
+        "where are you located",
+        "what is your location",
+        "where is your company",
+        "where are you based",
+        "what is your address",
+        "where can i find you",
+        "are you in dubai",
+        "your location",
+        "which location",
+        "where you from",
+        "where you at"
+      ],
+      "answer": "We are based in Prime Business Center, #Floor 403, Jumeirah Village Circle (JVC), Dubai, UAE and serve clients across the Middle East region."
+    },
+    {
+      "questions": [
+        "how many years of experience do you have",
+        "what is your experience",
+        "how long have you been in business",
+        "how experienced are you",
+        "what is your company experience",
+        "how many years in steel construction",
+        "how long is your company",
+        "company age",
+        "years in business",
+        "how old is your company"
+      ],
+      "answer": "We have over 3+ years of experience in steel construction with 30+ completed projects and 50+ steel structures built."
+    },
+    {
+      "questions": [
+        "what types of projects have you completed",
+        "what projects have you done",
+        "show me your projects",
+        "what have you built",
+        "what kind of projects do you do",
+        "can i see your portfolio",
+        "what are some completed projects",
+        "previous projects",
+        "past work",
+        "project examples"
+      ],
+      "answer": "We've completed various projects including commercial buildings, residential complexes, restaurants, schools, and mixed-use developments. You can view our completed projects in the Projects section."
+    },
+    {
+      "questions": [
+        "do you provide steel supply only",
+        "can you supply steel only",
+        "do you offer steel supply separately",
+        "can i buy just steel from you",
+        "do you supply materials only",
+        "steel supply service",
+        "only steel supply",
+        "material supply"
+      ],
+      "answer": "Yes, we provide standalone steel supply services as well as complete turnkey solutions including fabrication and erection."
+    },
+    {
+      "questions": [
+        "how can i get a quote",
+        "how to get quotation",
+        "i need a quote",
+        "can you give me a price",
+        "how much does it cost",
+        "request quote",
+        "get pricing",
+        "how to request quotation",
+        "quotation process",
+        "price estimate"
+      ],
+      "answer": "You can get a quote by contacting us through our contact form, calling us at +971-58-1820033, or clicking the 'Get Quote' button on our website."
+    },
+    {
+      "questions": [
+        "what areas do you serve",
+        "where do you work",
+        "which locations do you cover",
+        "do you work outside dubai",
+        "what regions do you serve",
+        "service areas",
+        "where do you operate",
+        "coverage areas",
+        "working locations"
+      ],
+      "answer": "We primarily serve Dubai and surrounding areas in the UAE, but we also undertake projects across the Middle East region."
+    },
+    {
+      "questions": [
+        "do you work with consultants and contractors",
+        "do you work with architects",
+        "do you collaborate with consultants",
+        "can you work with our architect",
+        "do you partner with contractors",
+        "collaboration with consultants",
+        "who are your clients",
+        "what type of clients",
+        "client types",
+        "who do you work with",
+        "how many clients you have"
+      ],
+      "answer": "We work with a diverse range of clients including government entities, private developers, main contractors, architects, and individual project owners across the Middle East. We have successfully served 50+ clients on various steel construction projects."
+    }
+  ],
+  "greetings": [
+    "hello", "hii", "hii", "Hii", "hey", "good morning", "good afternoon", "good evening", "hola", "hey there", "hi there"
+  ],
+  "greetingResponses": [
+    "Hello! Welcome to HYK Steel Construction. How can I help you today?",
+    "Hi there! I'm here to assist you with information about our steel construction services.",
+    "Welcome to HYK Steel! What would you like to know about our services?",
+    "Greetings! I'm Hayek from HYK Steel. How can I assist you today?"
+  ],
+  "fallbackResponses": [
+    "I'm not sure about that. Could you please contact us directly at +971-58-1820033 for more specific information?",
+    "That's a great question! For detailed information, please reach out to our team directly.",
+    "I don't have that information right now. Please check our website or contact us for assistance.",
+    "I'm still learning about HYK Steel's services. For this question, please contact our team at +971-58-1820033 who will be happy to help you."
+  ]
+}

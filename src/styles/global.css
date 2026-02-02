@@ -1,0 +1,747 @@
+/* Import Manrope font */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+/* CSS Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.6;
+  color: #FFFFFF;
+  overflow-x: hidden;
+  background-color: #0A0A0A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+/* Performance Optimizations */
+.splash-container {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+  border-radius: 4px;
+  border: 1px solid #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFC400 0%, #FF8C00 100%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #FFD700 #1A1A1A;
+}
+
+/* Selection Styles */
+::selection {
+  background: #FFD700;
+  color: #000000;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: #FFD700;
+  color: #000000;
+  text-shadow: none;
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Video Background Styles */
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 10, 0.9) 0%,
+    rgba(10, 10, 10, 0.7) 50%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Section with video background */
+.section-with-video {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Splash Screen Animations */
+@keyframes vortexSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes vortexSpinReverse {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-180deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(-360deg) scale(1);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translate(200px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 180deg)) translate(50px) scale(1.5);
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 360deg)) translate(200px) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes energyPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+    border-width: 3px;
+  }
+  50% {
+    opacity: 0.4;
+    border-width: 1px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+    border-width: 0.5px;
+  }
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 
+      0 0 20px #00FFFF,
+      0 0 40px #0088FF,
+      0 0 60px #0044FF,
+      0 0 80px #0000FF;
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow: 
+      0 0 30px #00FFFF,
+      0 0 60px #0088FF,
+      0 0 90px #0044FF,
+      0 0 120px #0000FF;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes portalGlow {
+  0%, 100% {
+    box-shadow: 
+      inset 0 0 100px #0000FF,
+      inset 0 0 200px #0044FF,
+      inset 0 0 300px #0088FF,
+      0 0 100px #00FFFF,
+      0 0 200px #0088FF,
+      0 0 300px #0044FF;
+    filter: contrast(1.2) brightness(1);
+  }
+  50% {
+    box-shadow: 
+      inset 0 0 120px #0000FF,
+      inset 0 0 240px #0044FF,
+      inset 0 0 360px #0088FF,
+      0 0 120px #00FFFF,
+      0 0 240px #0088FF,
+      0 0 360px #0044FF;
+    filter: contrast(1.5) brightness(1.1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animation Utility Classes */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.fade-in-scale {
+  animation: fadeInScale 0.6s ease-out;
+}
+
+.text-glow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+.portal-glow {
+  animation: portalGlow 4s ease-in-out infinite;
+}
+
+/* Image hover effects */
+.image-hover-lift {
+  transition: all 0.3s ease;
+}
+
+.image-hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+}
+
+/* Gold gradient overlay */
+.gold-overlay {
+  position: relative;
+}
+
+.gold-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255,215,0,0.1) 0%, transparent 50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.gold-overlay:hover::after {
+  opacity: 0.8;
+}
+
+/* Spark Animation Keyframes */
+@keyframes spark {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(180deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Animation Classes */
+.spark-circle {
+  animation: spark 2s ease-in-out infinite, rotate 4s linear infinite;
+}
+
+.zoom-in {
+  animation: zoomIn 1.5s ease-out;
+}
+
+.zoom-out {
+  animation: zoomOut 1.5s ease-in;
+}
+
+.rotate-slow {
+  animation: rotate 8s linear infinite;
+}
+
+.rotate-fast {
+  animation: rotate 4s linear infinite;
+}
+
+.rotate-reverse {
+  animation: rotateReverse 6s linear infinite;
+}
+
+/* Hide scrollbar for clean look */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid #FFD700;
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid #FFD700;
+  outline-offset: 2px;
+}
+
+/* Image optimization */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #FFD700;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+/* Utility classes for text */
+.text-gradient {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-glow-gold {
+  text-shadow: 
+    0 0 10px rgba(255, 215, 0, 0.5),
+    0 0 20px rgba(255, 215, 0, 0.3),
+    0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.text-glow-blue {
+  text-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.5),
+    0 0 20px rgba(0, 136, 255, 0.3),
+    0 0 30px rgba(0, 68, 255, 0.2);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-effect-light {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Button hover effects */
+.btn-hover-glow {
+  transition: all 0.3s ease;
+}
+
+.btn-hover-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(255, 215, 0, 0.4),
+    0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Card hover effects */
+.card-hover-lift {
+  transition: all 0.3s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 8px 25px rgba(255, 215, 0, 0.2);
+}
+
+/* Gradient borders */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, #0A0A0A, #1A1A1A);
+  padding: 2px;
+  border-radius: 12px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+}
+
+/* Print styles */
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  .video-background,
+  .video-overlay,
+  .splash-container {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --text-primary: #FFFFFF;
+    --text-secondary: #CCCCCC;
+    --background-primary: #000000;
+    --background-secondary: #111111;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .spark-circle,
+  .zoom-in,
+  .zoom-out,
+  .rotate-slow,
+  .rotate-fast,
+  .rotate-reverse,
+  .fade-in-up,
+  .fade-in-down,
+  .fade-in-scale,
+  .text-glow,
+  .portal-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  .video-background {
+    object-position: center;
+  }
+  
+  /* Reduce animation intensity on mobile */
+  .spark-circle,
+  .portal-glow {
+    animation-duration: 2s !important;
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Performance optimizations for animations */
+.performance-optimize {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Ensure proper stacking context */
+.stacking-context {
+  isolation: isolate;
+}
+
+/* Custom selection for dark theme */
+.dark-selection ::selection {
+  background: #FFD700;
+  color: #000000;
+}
+
+.dark-selection ::-moz-selection {
+  background: #FFD700;
+  color: #000000;
+}
+
+/* Focus visible polyfill */
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* Loading barrier for initial load */
+#root:empty {
+  position: relative;
+  min-height: 100vh;
+  background: #0A0A0A;
+}
+
+#root:empty::after {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  border: 3px solid #FFD700;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* Video Background Optimizations */
+video {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Ensure video covers entire screen */
+.video-fullscreen {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+/* Text animations for video background */
+@keyframes textZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotateX(90deg);
+    filter: blur(20px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1) rotateX(0deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes subtitleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes textFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.text-zoom-in {
+  animation: textZoomIn 2s ease-out;
+}
+
+.subtitle-fade-in {
+  animation: subtitleFadeIn 1.5s ease-out 0.5s both;
+}
+
+.text-float {
+  animation: textFloat 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+}
